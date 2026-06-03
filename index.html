@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Перегуда Владислав — Профіль розробника</title>
+    <meta name="description" content="Профіль студента Перегуда Владислава — напрямок розвитку, сертифікація та використання TC39 Pipeline Operator">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:ital,wght@0,400;0,500;1,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <style>
+      *, *::before, *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      :root {
+        --bg:        #0b0c0f;
+        --surface:   #13151a;
+        --border:    #22252e;
+        --accent:    #e8ff47;
+        --accent2:   #47b8ff;
+        --text:      #e8eaf0;
+        --muted:     #6b7280;
+        --font-head: 'Syne', sans-serif;
+        --font-body: 'DM Mono', monospace;
+        --font-ser:  'Instrument Serif', serif;
+        --radius:    12px;
+        --transition: 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      html { scroll-behavior: smooth; }
+
+      body {
+        background: var(--bg);
+        color: var(--text);
+        font-family: var(--font-body);
+        font-size: 15px;
+        line-height: 1.7;
+        min-height: 100vh;
+        overflow-x: hidden;
+      }
+
+      body::before {
+        content: '';
+        position: fixed;
+        inset: 0;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+        pointer-events: none;
+        z-index: 0;
+        opacity: 0.5;
+      }
+
+      .page-wrapper {
+        position: relative;
+        z-index: 1;
+        max-width: 860px;
+        margin: 0 auto;
+        padding: 3rem 1.5rem 6rem;
+      }
+
+      .blob {
+        position: fixed;
+        border-radius: 50%;
+        filter: blur(120px);
+        pointer-events: none;
+        z-index: 0;
+        opacity: 0.12;
+      }
+      .blob-1 {
+        width: 500px; height: 500px;
+        background: var(--accent);
+        top: -150px; right: -150px;
+      }
+      .blob-2 {
+        width: 400px; height: 400px;
+        background: var(--accent2);
+        bottom: 10%; left: -100px;
+      }
+
+      .hero {
+        padding: 3.5rem 0 2rem;
+        border-bottom: 1px solid var(--border);
+        margin-bottom: 3rem;
+        animation: fadeUp 0.7s ease both;
+      }
+
+      .hero-tag {
+        display: inline-block;
+        font-family: var(--font-body);
+        font-size: 11px;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--accent);
+        border: 1px solid var(--accent);
+        padding: 4px 12px;
+        border-radius: 999px;
+        margin-bottom: 1.4rem;
+      }
+
+      .hero-name {
+        font-family: var(--font-head);
+        font-size: clamp(2.4rem, 6vw, 4.2rem);
+        font-weight: 800;
+        line-height: 1.05;
+        letter-spacing: -0.03em;
+        color: var(--text);
+        margin-bottom: 0.5rem;
+      }
+
+      .hero-name em {
+        font-style: normal;
+        color: var(--accent);
+      }
+
+      .hero-sub {
+        font-family: var(--font-ser);
+        font-style: italic;
+        font-size: 1.2rem;
+        color: var(--muted);
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1.25rem;
+        margin-bottom: 1.25rem;
+        animation: fadeUp 0.7s 0.15s ease both;
+      }
+
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 1.6rem 1.75rem;
+        transition: border-color var(--transition), transform var(--transition);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .card:hover {
+        border-color: var(--accent);
+        transform: translateY(-3px);
+      }
+
+      .card::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(135deg, rgba(232,255,71,0.04) 0%, transparent 60%);
+        pointer-events: none;
+      }
+
+      .card-label {
+        font-size: 10.5px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-bottom: 0.7rem;
+      }
+
+      .card-value {
+        font-family: var(--font-head);
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: var(--text);
+      }
+
+      .card.full {
+        grid-column: 1 / -1;
+      }
+
+      .cert-block {
+        background: var(--surface);
+        border: 1px solid var(--accent);
+        border-radius: var(--radius);
+        padding: 2rem;
+        margin-bottom: 1.25rem;
+        animation: fadeUp 0.7s 0.25s ease both;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .cert-block::before {
+        content: '';
+        position: absolute;
+        top: 0; left: 0;
+        width: 4px; height: 100%;
+        background: var(--accent);
+        border-radius: 4px 0 0 4px;
+      }
+
+      .cert-title {
+        font-family: var(--font-head);
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--accent);
+        margin-bottom: 0.4rem;
+      }
+
+      .cert-sub {
+        font-size: 12px;
+        color: var(--muted);
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        margin-bottom: 1.2rem;
+      }
+
+      .cert-text {
+        color: #b0b8c8;
+        line-height: 1.75;
+        font-size: 14.5px;
+      }
+
+      .cert-reasons {
+        margin-top: 1.2rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.6rem;
+      }
+
+      .reason-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.75rem;
+        font-size: 14px;
+        color: #b0b8c8;
+      }
+
+      .reason-icon {
+        flex-shrink: 0;
+        width: 22px; height: 22px;
+        background: rgba(232,255,71,0.12);
+        border-radius: 6px;
+        display: flex; align-items: center; justify-content: center;
+        font-size: 12px;
+        color: var(--accent);
+        margin-top: 1px;
+      }
+
+      .tc39-block {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 2rem;
+        animation: fadeUp 0.7s 0.35s ease both;
+      }
+
+      .tc39-header {
+        display: flex;
+        align-items: center;
+        gap: 0.9rem;
+        margin-bottom: 1.25rem;
+      }
+
+      .tc39-badge {
+        background: var(--accent2);
+        color: var(--bg);
+        font-family: var(--font-head);
+        font-weight: 700;
+        font-size: 11px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        padding: 4px 10px;
+        border-radius: 6px;
+      }
+
+      .tc39-title {
+        font-family: var(--font-head);
+        font-size: 1.15rem;
+        font-weight: 700;
+        color: var(--text);
+      }
+
+      .code-area {
+        background: #0d0f14;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 1.25rem 1.4rem;
+        font-size: 13px;
+        color: #b0b8c8;
+        overflow-x: auto;
+        margin-bottom: 1.25rem;
+        white-space: pre;
+      }
+
+      .code-area .kw  { color: #ff7eb3; }
+      .code-area .fn  { color: #47b8ff; }
+      .code-area .op  { color: var(--accent); font-weight: 700; }
+      .code-area .cm  { color: #4b5563; font-style: italic; }
+      .code-area .str { color: #a8ff78; }
+
+      .result-area {
+        background: #0d0f14;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 1rem 1.4rem;
+        font-size: 13px;
+        color: var(--accent);
+        min-height: 52px;
+        display: flex; align-items: center;
+      }
+
+      .result-area span {
+        opacity: 0.45;
+        color: var(--muted);
+        font-style: italic;
+      }
+
+      .run-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        background: var(--accent);
+        color: var(--bg);
+        font-family: var(--font-head);
+        font-weight: 700;
+        font-size: 13px;
+        letter-spacing: 0.05em;
+        padding: 0.55rem 1.3rem;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        margin-bottom: 1rem;
+        transition: transform var(--transition), box-shadow var(--transition);
+      }
+
+      .run-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(232,255,71,0.3);
+      }
+
+      .run-btn:active { transform: translateY(0); }
+
+      footer {
+        margin-top: 3.5rem;
+        padding-top: 1.5rem;
+        border-top: 1px solid var(--border);
+        text-align: center;
+        font-size: 12px;
+        color: var(--muted);
+        letter-spacing: 0.08em;
+        animation: fadeUp 0.7s 0.45s ease both;
+      }
+
+      .sr-only {
+        position: absolute;
+        width: 1px; height: 1px;
+        padding: 0; margin: -1px;
+        overflow: hidden;
+        clip: rect(0,0,0,0);
+        white-space: nowrap;
+        border: 0;
+      }
+
+      @keyframes fadeUp {
+        from { opacity: 0; transform: translateY(24px); }
+        to   { opacity: 1; transform: translateY(0); }
+      }
+
+      @media (max-width: 600px) {
+        .grid { grid-template-columns: 1fr; }
+        .hero-name { font-size: 2.2rem; }
+      }
+    </style>
+  </head>
+
+  <body>
+
+    <div class="blob blob-1" aria-hidden="true"></div>
+    <div class="blob blob-2" aria-hidden="true"></div>
+
+    <div class="page-wrapper">
+
+      <header class="hero">
+        <p class="hero-tag">Студентський профіль · Житомирська політехніка</p>
+        <h1 class="hero-name">Перегуда<br><em>Владислав</em></h1>
+        <p class="hero-sub">Fullstack Developer</p>
+      </header>
+
+      <section aria-label="Основна інформація">
+        <div class="grid">
+
+          <article class="card">
+            <h2 class="card-label">Прізвище та ім'я</h2>
+            <p class="card-value">Перегуда Владислав</p>
+          </article>
+
+          <article class="card">
+            <h2 class="card-label">Напрямок розвитку</h2>
+            <p class="card-value">Fullstack Developer</p>
+          </article>
+
+          <article class="card full">
+            <h2 class="card-label">Сертифікація</h2>
+            <p class="card-value">AWS Certified Developer – Associate (DVA-C02)</p>
+          </article>
+
+        </div>
+      </section>
+
+      <section class="cert-block" aria-label="Сертифікація та аргументація">
+        <h2 class="cert-title">AWS Certified Developer – Associate</h2>
+        <p class="cert-sub">Amazon Web Services · DVA-C02 · Рівень Associate</p>
+
+        <p class="cert-text">
+          Я обрав саме цю сертифікацію, тому що хочу розвиватись як fullstack-розробник
+          з розумінням хмарних технологій. AWS займає понад 31% ринку хмарних сервісів,
+          тому знання цієї платформи відкривають багато можливостей для роботи.
+        </p>
+
+        <ul class="cert-reasons" aria-label="Причини вибору сертифікації">
+          <li class="reason-item">
+            <span class="reason-icon" aria-hidden="true">✦</span>
+            <span>
+              <strong>Затребуваність.</strong> AWS Developer Associate — одна з найпопулярніших
+              сертифікацій у вакансіях на DOU та LinkedIn. Реально впливає на зарплату.
+            </span>
+          </li>
+          <li class="reason-item">
+            <span class="reason-icon" aria-hidden="true">✦</span>
+            <span>
+              <strong>Практичність.</strong> Сертифікат охоплює Lambda, S3, DynamoDB,
+              API Gateway — інструменти які я буду використовувати як fullstack-розробник.
+            </span>
+          </li>
+          <li class="reason-item">
+            <span class="reason-icon" aria-hidden="true">✦</span>
+            <span>
+              <strong>Доступний рівень.</strong> Associate — досяжний за 3–4 місяці підготовки,
+              але при цьому достатньо серйозний щоб виділятись серед інших кандидатів.
+            </span>
+          </li>
+          <li class="reason-item">
+            <span class="reason-icon" aria-hidden="true">✦</span>
+            <span>
+              <strong>Основа для росту.</strong> DVA-C02 — це база для подальших AWS Professional
+              і Specialty сертифікатів.
+            </span>
+          </li>
+          <li class="reason-item">
+            <span class="reason-icon" aria-hidden="true">✦</span>
+            <span>
+              <strong>Світове визнання.</strong> Сертифікат відкриває можливості для
+              remote-роботи в іноземних компаніях.
+            </span>
+          </li>
+        </ul>
+      </section>
+
+      <section class="tc39-block" aria-label="TC39 Pipeline Operator">
+        <div class="tc39-header">
+          <span class="tc39-badge">TC39 · Stage 2</span>
+          <h2 class="tc39-title">Pipeline Operator <code>|&gt;</code></h2>
+        </div>
+
+        <p style="font-size:13px; color:var(--muted); margin-bottom:1.2rem;">
+          Експериментальна фіча стандарту JS — дозволяє передавати значення через ланцюжок функцій зліва направо. Підключено через Babel.
+        </p>
+
+        <figure>
+          <figcaption class="sr-only">Приклад коду з Pipeline Operator</figcaption>
+          <pre class="code-area"><code><span class="kw">const</span> <span class="fn">trim</span>           = str =&gt; str.trim();
+<span class="kw">const</span> <span class="fn">toUpperCase</span>    = str =&gt; str.toUpperCase();
+<span class="kw">const</span> <span class="fn">addExclamation</span> = str =&gt; str + <span class="str">'!'</span>;
+<span class="kw">const</span> <span class="fn">greet</span>          = str =&gt; <span class="str">`Привіт, ${str}`</span>;
+
+<span class="kw">const</span> result = <span class="str">"  roman  "</span>
+  <span class="op">|&gt;</span> trim(%)
+  <span class="op">|&gt;</span> toUpperCase(%)
+  <span class="op">|&gt;</span> addExclamation(%)
+  <span class="op">|&gt;</span> greet(%);</code></pre>
+        </figure>
+
+        <button class="run-btn" id="runBtn" type="button">▶ Запустити</button>
+
+        <div class="result-area" id="resultArea" role="status" aria-live="polite">
+          <span>Результат з'явиться тут...</span>
+        </div>
+      </section>
+
+      <footer>
+        <p>Перегуда Владислав · Державний університет «Житомирська політехніка» · 2026</p>
+      </footer>
+
+    </div>
+
+    <script type="text/babel" id="pipelineSource">
+      const trim           = (str) => str.trim();
+      const toUpperCase    = (str) => str.toUpperCase();
+      const addExclamation = (str) => str + '!';
+      const greet          = (str) => `Привіт, ${str}`;
+
+      function run() {
+        const result = "  roman  "
+          |> trim(%)
+          |> toUpperCase(%)
+          |> addExclamation(%)
+          |> greet(%);
+
+        document.getElementById('resultArea').textContent = result;
+      }
+
+      document.getElementById('runBtn').addEventListener('click', run);
+    </script>
+
+    <script>
+      document.addEventListener('DOMContentLoaded', function () {
+        const code = document.getElementById('pipelineSource').textContent;
+        try {
+          const output = Babel.transform(code, {
+            plugins: [['proposal-pipeline-operator', { proposal: 'hack', topicToken: '%' }]],
+            filename: 'main.js'
+          });
+          new Function(output.code)();
+        } catch (e) {
+          console.error(e);
+        }
+      });
+    </script>
+
+  </body>
+</html>
